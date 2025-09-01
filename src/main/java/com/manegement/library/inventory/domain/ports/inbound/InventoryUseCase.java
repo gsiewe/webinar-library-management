@@ -7,6 +7,9 @@ import com.manegement.library.inventory.domain.model.BookStatus;
 import java.util.List;
 import java.util.Optional;
 
+
+// ici je definie juste les functionalités que je veux exposer donc le QUOI?
+// le COMMENT? ce sera dans application
 public interface InventoryUseCase {
     // Commands
     Book addNewBook(AddBookCommand command);

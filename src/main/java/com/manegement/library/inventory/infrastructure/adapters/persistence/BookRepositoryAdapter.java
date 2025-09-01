@@ -4,6 +4,7 @@ import com.manegement.library.inventory.domain.model.Book;
 import com.manegement.library.inventory.domain.model.BookStatus;
 import com.manegement.library.inventory.domain.ports.outbound.BookRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -12,6 +13,7 @@ import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
+@ConditionalOnBooleanProperty(name = "app.adapters.persistence.jpa.enabled", havingValue = "true", matchIfMissing = true)
 public class BookRepositoryAdapter implements BookRepository {
 
     private final BookJpaRepository jpaRepository;
@@ -75,6 +77,12 @@ public class BookRepositoryAdapter implements BookRepository {
                 .lastBorrowerId(book.getLastBorrowerId())
                 .build();
     }
+
+    // Model View Controller : View et les modifications de l'état du modèle et sera reflected dans le modèle
+    // Controller, Service, Repository : layer architecture
+
+    // l'architecture hexagonale : le modèle est indépendant de la technologie
+    // rendre la logique métier indépendante de la technologie (base de données, framework, etc.)
 
     private Book toDomain(BookJpaEntity entity) {
         return Book.builder()
